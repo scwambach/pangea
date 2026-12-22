@@ -12,7 +12,7 @@
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^6.28.2",
-    "@sanity/visual-editing": "^6.2.1",
+    "@sanity/visual-editing": "^6.2.3",
     "dayjs": "^1.11.23",
     "next": "16.5.3",
     "next-sanity": "^13.5.2",
