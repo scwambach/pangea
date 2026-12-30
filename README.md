@@ -1,272 +1,163 @@
-# Pangea
+# Pangea Restaurant Group
 
-A modern, full-stack restaurant discovery platform built with Next.js 15, Sanity CMS, and TypeScript. Pangea features real-time content management, visual editing capabilities, and a responsive design optimized for restaurant exploration.
+The website for **Pangea Restaurant Group**, a family of restaurants in Evansville and Newburgh, Indiana. One site covers every restaurant: its story, menus, hours, online ordering and news.
 
-## 🚀 Features
+**Live site: [tastepangea.com](https://tastepangea.com)**
 
-- **🎨 Modern Design**: Beautiful, responsive UI built with Tailwind CSS
-- **📱 Mobile-First**: Optimized for all device sizes
-- **⚡ Fast Performance**: Built with Next.js 15 and Turbopack for lightning-fast development
-- **📝 Content Management**: Powered by Sanity CMS with real-time updates
-- **👁️ Visual Editing**: Live preview and visual editing capabilities
-- **🔍 SEO Optimized**: Dynamic metadata and sitemap generation
-- **📊 Analytics Ready**: Built-in support for tracking and analytics
-- **🌐 TypeScript**: Fully typed for better developer experience
+![Home page with a world map of where each restaurant's flavors come from](docs/screenshots/home.jpg)
 
-## 🛠️ Tech Stack
+## Contents
 
-### Frontend
+- [Screenshots](#screenshots)
+- [The restaurants](#the-restaurants)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Editing content](#editing-content)
+- [Adding a restaurant](#adding-a-restaurant)
+- [Project structure](#project-structure)
+- [Scripts](#scripts)
+- [Deployment](#deployment)
+- [Good to know](#good-to-know)
 
-- **Next.js 15.5.6** - React framework with App Router
-- **React 19.2.0** - Latest React with concurrent features
-- **TypeScript 5** - Type safety and better DX
-- **Tailwind CSS 4** - Utility-first CSS framework
-- **Styled Components 6** - CSS-in-JS styling
+## Screenshots
 
-### Backend & CMS
+| Pick a restaurant | Menus |
+| --- | --- |
+| ![Cards for each restaurant](docs/screenshots/itinerary.jpg) | ![Menu with dietary labels](docs/screenshots/menu.jpg) |
 
-- **Sanity CMS 4.10.3** - Headless CMS with real-time capabilities
-- **Sanity Studio** - Integrated content management interface
-- **GROQ** - Query language for content fetching
+| Pangea Kitchen | Sazón y Fuego |
+| --- | --- |
+| ![Pangea Kitchen page](docs/screenshots/pangea-kitchen.jpg) | ![Sazón y Fuego page](docs/screenshots/sazon-y-fuego.jpg) |
 
-### Development Tools
+| Blog | On a phone |
+| --- | --- |
+| ![Food for Thought blog](docs/screenshots/blog.jpg) | <img src="docs/screenshots/mobile.jpg" alt="Home page on a phone" width="260"> |
 
-- **Turbopack** - Ultra-fast bundler for development
-- **ESLint 9** - Code linting and formatting
-- **PostCSS** - CSS processing and optimization
+## The restaurants
 
-### Key Libraries
+| Restaurant | Page |
+| --- | --- |
+| Pangea Kitchen | [/pangea-kitchen](https://tastepangea.com/pangea-kitchen) |
+| 2nd Language | [/2nd-language](https://tastepangea.com/2nd-language) |
+| Global Exchange | [/global-exchange](https://tastepangea.com/global-exchange) |
+| Sazón y Fuego | [/sazon-y-fuego](https://tastepangea.com/sazon-y-fuego) |
 
-- **next-sanity** - Sanity integration for Next.js
-- **@sanity/visual-editing** - Live preview and visual editing
-- **react-icons** - Icon library
-- **dayjs** - Date manipulation library
+## Features
 
-## 📁 Project Structure
+- **World map** on the home page that lights up the countries behind each restaurant's food as you point at its name.
+- **A page for each restaurant** with its own color and logo, menus, photos, hours, ordering link and related posts.
+- **Full menus on the page**, with prices, photos and labels for vegetarian, vegan and gluten-free dishes, including dishes that *can be made* that way. PDF menus can be downloaded.
+- **Blog**, "Food for Thought", with page numbers and links to restaurants.
+- **Reviews, photo grids and a gift card pop-up.**
+- **Click-to-edit preview** in Sanity Studio.
+- **Site map** for search engines.
 
-```
-pangea/
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (sanity)/          # Sanity Studio routes
-│   │   │   └── studio/
-│   │   ├── (site)/            # Main site routes
-│   │   │   ├── blog/          # Blog pages
-│   │   │   └── [slug]/        # Dynamic pages
-│   │   ├── api/               # API routes
-│   │   │   ├── draft-mode/    # Preview mode endpoints
-│   │   │   └── emailSubmission/ # Email handling
-│   │   └── globals.css        # Global styles
-│   ├── components/            # React components
-│   │   ├── modules/           # Reusable UI modules
-│   │   ├── Header.tsx
-│   │   ├── Footer.tsx
-│   │   ├── RestaurantGrid.tsx
-│   │   └── ...
-│   ├── sanity/                # Sanity configuration
-│   │   ├── lib/               # Sanity utilities
-│   │   ├── schemaTypes/       # Content schemas
-│   │   └── structure.ts       # Studio structure
-│   ├── queries/               # GROQ queries
-│   ├── utils/                 # Utility functions
-│   └── images/                # Static images
-├── public/                    # Public assets
-├── sanity.config.ts          # Sanity Studio config
-├── next.config.ts            # Next.js configuration
-└── tailwind.config.js        # Tailwind CSS config
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, with Turbopack), [React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Sanity 6](https://www.sanity.io/) for content, with visual editing
+- [Tailwind CSS 4](https://tailwindcss.com/), plus styled-components
+- react-icons and react-social-icons
+
+## Getting started
+
+You need Node.js 24.19.0 (the version in `.nvmrc`) and access to the Sanity project.
+
+```bash
+git clone https://github.com/scwambach/pangea.git
+cd pangea
+nvm use
+npm install
 ```
 
-## 🏁 Getting Started
-
-### Prerequisites
-
-- Node.js 20.19+ (recommended)
-- npm 10.5+
-- A Sanity account and project
-
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/scwambach/pangea.git
-   cd pangea
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-
-   Create a `.env.local` file in the root directory:
-
-   ```env
-   # Sanity Configuration
-   NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
-   NEXT_PUBLIC_SANITY_DATASET=production
-   NEXT_PUBLIC_SANITY_API_VERSION=2025-04-28
-   SANITY_API_READ_TOKEN=your_read_token
-
-   # Site Configuration
-   SITE_URL=http://localhost:3000
-
-   # Preview/Draft Mode
-   PREVIEW_TOKEN=your_preview_token
-   ```
-
-4. **Set up Sanity**
-
-   If you don't have a Sanity project yet:
-
-   ```bash
-   npx sanity@latest init
-   ```
-
-   Follow the prompts to create a new project or connect to an existing one.
-
-5. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-6. **Access the application**
-   - Frontend: [http://localhost:3000](http://localhost:3000)
-   - Sanity Studio: [http://localhost:3000/studio](http://localhost:3000/studio)
-
-## 📚 Content Management
-
-### Sanity Studio
-
-Access the content management interface at `/studio` where you can:
-
-- **Manage Restaurants**: Add, edit, and organize restaurant listings
-- **Create Blog Posts**: Write and publish blog content
-- **Update Global Settings**: Configure site-wide settings
-- **Manage Categories**: Organize content with custom categories
-- **Homepage Content**: Update hero sections, features, and layouts
-
-### Content Types
-
-The project includes the following content schemas:
-
-- **Restaurant**: Restaurant listings with location, menu, and details
-- **Post**: Blog posts and articles
-- **Category**: Content categorization
-- **HomePage**: Homepage content and layout
-- **Global Settings**: Site-wide configuration
-
-### Visual Editing
-
-The platform supports live visual editing:
-
-1. Enable draft mode by visiting `/api/draft-mode/enable`
-2. Navigate to any page to see live editing overlays
-3. Click on editable content to jump directly to Sanity Studio
-4. Changes appear in real-time without page refresh
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. **Connect your repository to Vercel**
-2. **Configure environment variables** in Vercel dashboard
-3. **Deploy**: Vercel will automatically deploy on each push to main
-
-### Manual Deployment
-
-1. **Build the project**
-
-   ```bash
-   npm run build
-   ```
-
-2. **Start production server**
-   ```bash
-   npm run start
-   ```
-
-### Environment Variables for Production
-
-Ensure these variables are set in your production environment:
+Make a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
 NEXT_PUBLIC_SANITY_DATASET=production
-NEXT_PUBLIC_SANITY_API_VERSION=2025-04-28
-SANITY_API_READ_TOKEN=your_production_read_token
-SITE_URL=https://yourdomain.com
-PREVIEW_TOKEN=your_secure_preview_token
+SANITY_API_READ_TOKEN=your_read_token
+SITE_URL=http://localhost:3000
 ```
 
-## 🔧 Development
+Then run:
 
-### Available Scripts
+```bash
+npm run dev
+```
 
-- `npm run dev` - Start development server with Turbopack
-- `npm run build` - Build production application
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint for code quality
+- Website: <http://localhost:3000>
+- Sanity Studio: <http://localhost:3000/studio>
 
-### Key Development Features
+## Environment variables
 
-- **Hot Reload**: Instant updates during development
-- **TypeScript**: Full type safety and IntelliSense
-- **Visual Editing**: Live preview of content changes
-- **Real-time Updates**: Content changes reflect immediately
-- **Error Boundaries**: Graceful error handling
+| Name | Needed | Used for |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes | Sanity project ID |
+| `NEXT_PUBLIC_SANITY_DATASET` | Yes | Sanity dataset |
+| `SANITY_API_READ_TOKEN` | Yes | Live content and draft preview |
+| `SITE_URL` | Yes | The site's own address |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | No | Sanity API version |
+| `PREVIEW_TOKEN` | No | Passed through in `next.config.ts`, but not used by the pages today |
 
-### Customization
+Never commit real values.
 
-#### Adding New Components
+## Editing content
 
-1. Create component in `src/components/`
-2. Export from appropriate index file
-3. Import and use in pages or other components
+Sign in at `/studio`:
 
-#### Adding Content Types
+| Section | What you can change |
+| --- | --- |
+| Home Page | Map heading, restaurant order, cards, photo grids, reviews |
+| Global Info | Details shared by the whole site |
+| Restaurants | Everything on a restaurant's page, including its menus |
+| Posts | Blog posts |
 
-1. Create schema in `src/sanity/schemaTypes/`
-2. Add to schema index file
-3. Create corresponding TypeScript types
-4. Build queries and components
+Menus go **menu → section → item**. Each item has a name, description and price, plus an optional photo and dietary checkboxes.
 
-#### Styling
+Turn off **Is Active** to hide a restaurant. Its page then shows "not found", and you can give it an outside link instead.
 
-- Use Tailwind CSS classes for styling
-- Custom styles in component files using styled-components
-- Global styles in `src/app/globals.css`
+## Adding a restaurant
 
-## 🤝 Contributing
+1. Add it in the Studio with its address, hours, map image, banner, menus and exactly four gallery photos.
+2. Add it to the restaurant list on the Home Page document.
+3. Add its logo in `src/icons`, then its slug to the color and logo choices in `src/utils/themes.tsx`. Without this it uses the default "wheat" color.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+## Project structure
 
-## 📄 License
+```
+src/
+├── app/
+│   ├── (site)/       # Home, restaurant pages and blog
+│   ├── (sanity)/     # Sanity Studio
+│   ├── api/          # Draft preview and email sign-up routes
+│   └── sitemap.xml/  # Site map
+├── components/       # Page sections, with smaller parts in modules/
+├── icons/            # Restaurant logos
+├── queries/          # Sanity queries
+├── sanity/           # Studio setup and content types
+└── utils/            # Themes, types and helpers
+```
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Scripts
 
-## 🆘 Support
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Run the site while working |
+| `npm run build` / `npm start` | Build for production / run that build |
+| `npm run lint` | ESLint |
 
-If you encounter any issues or have questions:
+There are no automated tests, so run `npm run lint` and `npm run build` before you push.
 
-1. Check the [Issues](https://github.com/scwambach/pangea/issues) page
-2. Create a new issue with detailed description
-3. Reach out to the maintainers
+## Deployment
 
-## 🙏 Acknowledgments
+The live site runs on Vercel at [tastepangea.com](https://tastepangea.com). Set the environment variables there too. The home and restaurant pages are set to refresh at least every 24 hours.
 
-- [Next.js](https://nextjs.org/) - The React framework
-- [Sanity](https://www.sanity.io/) - The content management system
-- [Tailwind CSS](https://tailwindcss.com/) - The utility-first CSS framework
-- [Vercel](https://vercel.com/) - Hosting and deployment platform
+## Good to know
 
----
+- The newsletter form is **not finished**. `/api/emailSubmission` only writes the address to the log, and the form is switched off on the restaurant pages. Connect an email service before turning it on.
 
-**Built with ❤️ by [Scott Wambach](https://github.com/scwambach)**
+## Credits
+
+Built by [Scott Wambach](https://github.com/scwambach).
